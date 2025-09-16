@@ -1,0 +1,157 @@
+from zipfile import ZipFile
+import os
+
+# Estrutura dos ficheiros do site
+site_files = {
+    "index.html": """
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Azálea — Loja Artesanal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Azálea</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="shop.html">Loja</a>
+      <a href="carrinho.html">Carrinho</a>
+    </nav>
+  </header>
+
+  <section id="produtos-destaque">
+    <h2>Produtos em Destaque</h2>
+    <div class="produtos">
+      <div class="produto">
+        <img src="images/produto1.jpg" alt="Produto 1">
+        <h3>Produto 1</h3>
+        <p>Descrição breve...</p>
+        <button>Adicionar ao carrinho</button>
+      </div>
+      <div class="produto">
+        <img src="images/produto2.jpg" alt="Produto 2">
+        <h3>Produto 2</h3>
+        <p>Descrição breve...</p>
+        <button>Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="redes-sociais">
+    <h2>Segue‑nos</h2>
+    <a href="https://instagram.com/azalea">Instagram</a> |
+    <a href="https://facebook.com/azalea">Facebook</a> |
+    <a href="https://pinterest.com/azalea">Pinterest</a>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto & Personalizações</h2>
+    <form action="https://formspree.io/f/mwkjaayg" method="POST">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+      <label for="personalizacao">Personalização (opcional):</label>
+      <input type="text" id="personalizacao" name="personalizacao">
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Azálea – Eternally Handmade</p>
+  </footer>
+</body>
+</html>
+""",
+    "css/style.css": """
+body {
+  background-color: #e0f8e0;
+  color: #333;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+header, footer {
+  background-color: #a8d5a2;
+  padding: 20px;
+  text-align: center;
+}
+nav a {
+  margin: 0 10px;
+  color: #4b8b4b;
+  text-decoration: none;
+}
+h1, h2 {
+  color: #4b8b4b;
+}
+.produtos {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+}
+.produto {
+  text-align: center;
+  max-width: 200px;
+}
+.produto img {
+  width: 100%;
+  border: 1px solid #ccc;
+}
+button {
+  background-color: #f7a8bb;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #f2859f;
+}
+form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+form input, form textarea {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+""",
+    "sobre.html": "<h1>Sobre a Azálea</h1><p>Loja de artesanato com peças únicas e feitas com amor.</p>",
+    "shop.html": "<h1>Loja</h1><p>Em breve: lista de produtos.</p>",
+    "carrinho.html": "<h1>Carrinho</h1><p>Os seus itens aparecerão aqui.</p>",
+    "images/produto1.jpg": "",
+    "images/produto2.jpg": ""
+}
+
+# Criar a estrutura em disco temporariamente
+os.makedirs("azalea-site/css", exist_ok=True)
+os.makedirs("azalea-site/images", exist_ok=True)
+
+# Guardar os ficheiros
+for path, content in site_files.items():
+    with open(os.path.join("azalea-site", path), "w", encoding="utf-8") as f:
+        f.write(content)
+
+# Compactar em zip
+zip_filename = "azalea_site.zip"
+with ZipFile(zip_filename, 'w') as zipf:
+    for foldername, _, filenames in os.walk("azalea-site"):
+        for filename in filenames:
+            file_path = os.path.join(foldername, filename)
+            arcname = os.path.relpath(file_path, "azalea-site")
+            zipf.write(file_path, arcname)
+
+zip_filename
+
